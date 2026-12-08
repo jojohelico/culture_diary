@@ -18,16 +18,35 @@ docs/      Spec, backlog, ADRs
 
 ## Local setup
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.13.
+Requires Docker, [uv](https://docs.astral.sh/uv/), Python 3.13 and GNU make (on Windows: `winget install ezwinports.make`, or run the `docker compose` commands from the [Makefile](Makefile) directly).
 
 ```bash
 cp .env.example .env      # then edit values; .env is git-ignored
+make up                   # app (hot reload) + PostgreSQL in Docker
+make migrate              # apply database migrations
+```
+
+The app runs at http://localhost:8000 (`/health`, API docs at `/docs`). Run `make help` for every target.
+
+Tests and tools run on the host:
+
+```bash
 cd backend
-uv sync                   # creates backend/.venv and installs dependencies
+uv sync                   # creates backend/.venv
 uv run pytest
 ```
 
-Docker Compose, the Makefile and the `/health` endpoint arrive with ticket T0.2.
+### Configuration
+
+Settings come from environment variables (and the repo-root `.env` when running on the host). All are required; the app refuses to start without them.
+
+| Variable | Values |
+|---|---|
+| `APP_ENV` | `local`, `dev`, `prod` |
+| `AUTH_MODE` | `dev` (only allowed with `APP_ENV=local`), `cognito` |
+| `DATABASE_URL` | `postgresql+psycopg://user:pass@host:5432/db` |
+| `SESSION_SECRET` | random, at least 32 characters outside local |
+| `BASE_URL` | public URL of the app |
 
 ## Conventions
 

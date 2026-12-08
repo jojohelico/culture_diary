@@ -1,0 +1,52 @@
+# Local development only. Values below are local defaults, not real secrets.
+# Compose reads the repo-root .env (if present) to override ${VARS}.
+name: culture-diary
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: culture
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-culture}
+      POSTGRES_DB: culture
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U culture -d culture"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ./backend
+    command:
+      - uvicorn
+      - app.main:create_app
+      - --factory
+      - --host=0.0.0.0
+      - --port=8000
+      - --reload
+      - --reload-dir=/app/app
+    environment:
+      APP_ENV: local
+      AUTH_MODE: dev
+      DATABASE_URL: postgresql+psycopg://culture:${POSTGRES_PASSWORD:-culture}@db:5432/culture
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-secret}
+      BASE_URL: http://localhost:8000
+      # File events do not cross Windows/macOS bind mounts reliably.
+      WATCHFILES_FORCE_POLLING: "true"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Mount sources only: the image's .venv must not be shadowed.
+      - ./backend/app:/app/app
+      - ./backend/migrations:/app/migrations
+      - ./backend/alembic.ini:/app/alembic.ini
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

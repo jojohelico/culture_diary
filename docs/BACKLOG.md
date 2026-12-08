@@ -33,12 +33,12 @@ Size: S · Area: repo
 
 ### T0.2 FastAPI skeleton and local environment
 Size: M · Area: backend · Depends on: T0.1
-- [ ] `backend/` project managed with uv (`pyproject.toml`, lock file), Python 3.13
-- [ ] `GET /health` returns 200 without touching the database
-- [ ] Settings via `pydantic-settings` (`APP_ENV`, `DATABASE_URL`, `AUTH_MODE`, `SESSION_SECRET`, `BASE_URL`)
-- [ ] `docker-compose.yml` runs the app (with reload) and PostgreSQL; `make up` starts everything
-- [ ] Alembic initialised; `make migrate` applies migrations
-- [ ] Dockerfile builds a small production image (non-root user)
+- [x] `backend/` project managed with uv (`pyproject.toml`, lock file), Python 3.13
+- [x] `GET /health` returns 200 without touching the database
+- [x] Settings via `pydantic-settings` (`APP_ENV`, `DATABASE_URL`, `AUTH_MODE`, `SESSION_SECRET`, `BASE_URL`)
+- [x] `docker-compose.yml` runs the app (with reload) and PostgreSQL; `make up` starts everything
+- [x] Alembic initialised; `make migrate` applies migrations
+- [x] Dockerfile builds a small production image (non-root user)
 
 ### T0.3 Quality tooling
 Size: S · Area: backend · Depends on: T0.2
