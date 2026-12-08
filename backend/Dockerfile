@@ -19,6 +19,13 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY . /app
 
+# Build assets that are git-ignored: Tailwind CSS (checksum-verified CLI, kept out of /app)
+# and the compiled translation catalogues.
+RUN --mount=type=cache,target=/tmp/tailwind \
+    TAILWIND_TOOLS_DIR=/tmp/tailwind \
+    python scripts/tailwind.py -i assets/app.css -o app/static/css/app.css --minify \
+    && .venv/bin/pybabel compile -d app/locales
+
 # ---- Runtime stage: no uv, no build tools, non-root user ----
 FROM python:3.13-slim
 

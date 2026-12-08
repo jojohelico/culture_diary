@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "components/empty_state.html" import empty_state %}
+{% block content %}
+  <h1 class="mb-6 text-2xl font-semibold">{{ _("Welcome") }}</h1>
+  {{ empty_state(
+    _("Nothing here yet"),
+    _("Your calendar will appear here once you add your first entry."),
+    "/entries/new",
+    _("Add an entry")
+  ) }}
+{% endblock %}

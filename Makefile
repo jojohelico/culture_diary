@@ -2,12 +2,14 @@
 COMPOSE := docker compose
 BACKEND := cd backend &&
 
-.PHONY: help up up-db stop down build logs ps migrate revision downgrade psql test lint fmt hooks pre-commit
+.PHONY: help up up-db stop down build logs ps migrate revision downgrade psql test lint fmt hooks pre-commit css css-watch i18n-extract i18n-compile
+
+TAILWIND := uv run python scripts/tailwind.py -i assets/app.css -o app/static/css/app.css
 
 help: ## List targets
 	@uv run --project backend python -c "import re; [print(f'  {m[1]:<12} {m[2]}') for m in re.finditer(r'^([a-zA-Z_-]+):.*?## (.*)$$', open('Makefile').read(), re.M)]"
 
-up: ## Start app (with reload) and PostgreSQL
+up: ## Start app (with reload), PostgreSQL and the CSS watcher
 	$(COMPOSE) up -d --build
 	@echo App: http://localhost:8000 - health /health, API docs /docs
 
@@ -62,3 +64,16 @@ hooks: ## Install the git pre-commit hooks (once per clone)
 
 pre-commit: ## Run every pre-commit hook on all files
 	$(BACKEND) uv run pre-commit run --all-files
+
+css: ## Build the Tailwind CSS once (minified)
+	$(BACKEND) $(TAILWIND) --minify
+
+css-watch: ## Watch templates and rebuild CSS on the host (make up already runs a watcher)
+	$(BACKEND) $(TAILWIND) --watch
+
+i18n-extract: ## Extract strings from code and templates, update the fr catalogue
+	$(BACKEND) uv run pybabel extract -F babel.cfg -o app/locales/messages.pot --add-location=file --sort-by-file app
+	$(BACKEND) uv run pybabel update -i app/locales/messages.pot -d app/locales --no-fuzzy-matching --ignore-obsolete
+
+i18n-compile: ## Compile .po catalogues to .mo (done automatically in the Docker build)
+	$(BACKEND) uv run pybabel compile -d app/locales --statistics

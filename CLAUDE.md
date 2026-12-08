@@ -7,7 +7,14 @@ Read `docs/SPEC.md` (architecture, decisions) and `docs/BACKLOG.md` (tickets) be
 - Run Python commands from `backend/` with `uv run ...` (e.g. `uv run pytest`, `uv run ruff check`, `uv run mypy`).
 - Before saying work is ready to commit, run `make lint`, `make test` and `make pre-commit` from the repo root; all must pass.
 - Makefile recipes must work in both `sh` (Git Bash) and `cmd` (make from PowerShell): no grep/awk, no single-quote quoting, no comments inside recipes.
-- UI strings are French and go through gettext; code, comments, docs and commits are English.
+- UI strings go through gettext with English msgids (`{{ _("...") }}`, `app.i18n._`); after adding strings run `make i18n-extract` and fill the French `msgstr` in `backend/app/locales/fr/LC_MESSAGES/messages.po`. Code, comments, docs and commits are English.
+
+## Front-end rules
+- HTML routes return `render(request, page, ctx, fragment=...)` from `app.templating`; never build HTML in Python.
+- Strict CSP: no inline `<script>`, no `style=""`, no `hx-on`/`js:` expressions, no CDN assets. JS goes in `static/js/app.js`.
+- Never edit files in `static/vendor/` (verified third-party downloads); upgrading means a new verified download.
+- Tailwind classes only in templates/`app.js` (the only scanned sources); theme tokens live in `backend/assets/app.css`.
+- Interactive elements: visible focus styles, min 44px tap targets, `data-testid` on things tests assert on.
 
 ## Architecture rules
 - Routers parse input, call a service, render a template. No business logic or SQL in routers.

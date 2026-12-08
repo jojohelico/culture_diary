@@ -1,0 +1,33 @@
+{# Top bar on large screens, bottom bar on small screens (spec section 9). #}
+{% set nav_items = [
+  ("/calendar", _("Calendar")),
+  ("/entries/new", _("Add")),
+  ("/account", _("Account")),
+] %}
+{% set current_path = request.url.path %}
+<header class="hidden border-b border-stone-200 bg-white md:block">
+  <nav class="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3"
+       aria-label="{{ _('Main navigation') }}"
+       data-testid="nav-top">
+    <a href="/"
+       class="mr-auto rounded-md text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ _("Culture Diary") }}</a>
+    {% for href, label in nav_items %}
+      <a href="{{ href }}"
+         class="rounded-md px-2 py-1 text-stone-600 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+         {% if current_path.startswith(href) %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white md:hidden"
+     aria-label="{{ _('Main navigation') }}"
+     data-testid="nav-bottom">
+  <ul class="grid grid-cols-3">
+    {% for href, label in nav_items %}
+      <li>
+        <a href="{{ href }}"
+           class="flex min-h-14 items-center justify-center text-sm text-stone-600 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+           {% if current_path.startswith(href) %}aria-current="page"{% endif %}>{{ label }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

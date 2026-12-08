@@ -33,6 +33,8 @@ services:
       - --port=8000
       - --reload
       - --reload-dir=/app/app
+      # Restart when the French catalogue changes (templates reload on their own).
+      - --reload-include=*.po
     environment:
       APP_ENV: local
       AUTH_MODE: dev
@@ -52,5 +54,18 @@ services:
       db:
         condition: service_healthy
 
+  # Rebuilds backend/app/static/css/app.css whenever a template changes.
+  css:
+    image: python:3.13-slim
+    working_dir: /work
+    command: ["python", "scripts/tailwind.py", "-i", "assets/app.css", "-o", "app/static/css/app.css", "--watch=always"]
+    environment:
+      # The checksum-verified Linux binary is cached in a volume, not in the repo.
+      TAILWIND_TOOLS_DIR: /tools
+    volumes:
+      - ./backend:/work
+      - tailwind-tools:/tools
+
 volumes:
   pgdata:
+  tailwind-tools:

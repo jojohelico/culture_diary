@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ _('Your personal cultural journal') }}">
+    <title>
+      {% block title %}{{ _("Culture Diary") }}{% endblock %}
+    </title>
+    <link rel="stylesheet" href="{{ static_url('css/app.css') }}">
+    {# Order matters: app.js configures htmx before it initialises. No inline scripts (CSP). #}
+    <script src="{{ static_url('vendor/htmx-2.0.11.min.js') }}" defer></script>
+    <script src="{{ static_url('js/app.js') }}" defer></script>
+  </head>
+  <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
+    <a href="#main"
+       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow">
+      {{ _("Skip to content") }}
+    </a>
+    {% include "partials/nav.html" %}
+    <main id="main" class="mx-auto max-w-5xl px-4 pt-6 pb-24 md:pb-10">
+      {% include "partials/flash.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
