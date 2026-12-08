@@ -26,6 +26,7 @@ Suggested order: E0, then E1 and E2 interleaved (backend ticket, then its screen
 
 ### T0.1 Create the repository and structure
 Size: S · Area: repo
+
 - [x] GitHub repository with `backend/`, `infra/`, `docs/`; `SPEC.md` and `BACKLOG.md` in `docs/`
 - [x] README: what the project is, how to run it locally, branch and commit conventions
 - [x] GitHub Project (columns: Backlog, Ready, In progress, Done) and one issue per ticket of this file

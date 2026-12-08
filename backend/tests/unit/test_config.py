@@ -59,6 +59,30 @@ def test_session_secret_is_not_leaked_in_repr() -> None:
     assert "super-secret-value" not in repr(settings)
 
 
+def test_get_settings_reads_environment_and_is_cached(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app import config
+
+    env = {
+        "APP_ENV": "local",
+        "DATABASE_URL": "postgresql+psycopg://a:b@localhost/c",
+        "AUTH_MODE": "dev",
+        "SESSION_SECRET": "x",
+        "BASE_URL": "http://localhost:8000",
+    }
+    for key, value in env.items():
+        monkeypatch.setenv(key, value)
+    # Do not read the developer's real .env during tests.
+    monkeypatch.setitem(config.Settings.model_config, "env_file", None)
+    config.get_settings.cache_clear()
+    try:
+        first = config.get_settings()
+
+        assert first.app_env is AppEnv.LOCAL
+        assert config.get_settings() is first
+    finally:
+        config.get_settings.cache_clear()
+
+
 def test_invalid_database_url_refused() -> None:
     with pytest.raises(ValidationError):
         make_settings(database_url="mysql://a:b@localhost/c")
