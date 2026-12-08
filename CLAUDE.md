@@ -29,5 +29,10 @@ Read `docs/SPEC.md` (architecture, decisions) and `docs/BACKLOG.md` (tickets) be
 - Ask before any `terraform apply/destroy`, any `aws` command, or anything touching AWS resources.
 - `AUTH_MODE=dev` is for local only.
 
+## CI
+- One workflow, `.github/workflows/ci.yml`; `ci-gate` is the only required check. A new job must be added to `ci-gate`'s `needs`.
+- Third-party actions are pinned to a full commit SHA with the version in a comment; never use a bare tag.
+- Tests that need PostgreSQL go in `backend/tests/integration/` and use the `database_url` fixture (throwaway database).
+
 ## Git
 - Trunk-based on `main` (the user makes branches and commits): short-lived branches, conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`).

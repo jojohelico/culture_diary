@@ -48,6 +48,22 @@ make pre-commit   # every hook on every file
 
 The pre-commit hook runs on each `git commit`: file hygiene (LF line endings, trailing whitespace), secret scanning (gitleaks, private keys), ruff, mypy and djlint. It also refuses commits made directly on `main`. Python tools run through `uv`, so `uv` must be on the PATH of whatever runs git (restart VS Code after installing uv).
 
+### Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and on pushes to `main` and `develop`:
+
+| Job | Runs when | Does |
+|---|---|---|
+| Hygiene and secret scan | always | pre-commit file checks, gitleaks on the whole tree |
+| Backend lint and types | `backend/**` changed | `uv lock --check`, `make lint` |
+| Backend tests | `backend/**` changed | `make test` against a PostgreSQL service, coverage summary and `coverage.xml` artifact |
+| Docker image build | `backend/**` changed | builds the production image (not pushed) |
+| `ci-gate` | always | fails if any job that ran failed; the only required check on `main` and `develop` |
+
+Integration tests (`backend/tests/integration/`) create and drop a throwaway database on the server given by `TEST_DATABASE_URL`, or locally the one in `DATABASE_URL`. Without a reachable server they are skipped locally and fail in CI.
+
+Actions are pinned to commit SHAs (version in a comment). Update them by hand: replace the SHA with the commit of the new release tag.
+
 ### Front end
 
 - Templates: `backend/app/templates/` (`pages/`, `partials/`, `components/`). Render with `render(request, "pages/x.html", ctx, fragment="partials/y.html")`: htmx requests get the fragment, others the full page.
