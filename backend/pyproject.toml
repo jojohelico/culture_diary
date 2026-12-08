@@ -22,6 +22,8 @@ dev = [
     "httpx>=0.28",
     "ruff>=0.8",
     "mypy>=1.13",
+    "pre-commit>=4.7.0",
+    "djlint>=1.54.5",
 ]
 
 [tool.uv]
@@ -30,6 +32,26 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = ["--cov=app", "--cov-report=term-missing:skip-covered"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.djlint]
+profile = "jinja"
+indent = 2
+max_line_length = 120
+extension = "html"
 
 [tool.ruff]
 line-length = 100
