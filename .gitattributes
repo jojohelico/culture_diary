@@ -1,0 +1,16 @@
+# Store and check out text files with LF everywhere (matches .editorconfig),
+# whatever core.autocrlf is set to on a Windows machine.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary

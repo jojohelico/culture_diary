@@ -26,10 +26,10 @@ Suggested order: E0, then E1 and E2 interleaved (backend ticket, then its screen
 
 ### T0.1 Create the repository and structure
 Size: S · Area: repo
-- [ ] GitHub repository with `backend/`, `infra/`, `docs/`; `SPEC.md` and `BACKLOG.md` in `docs/`
-- [ ] README: what the project is, how to run it locally, branch and commit conventions
-- [ ] GitHub Project (columns: Backlog, Ready, In progress, Done) and one issue per ticket of this file
-- [ ] `.gitignore`, `.editorconfig`; secret scanning enabled; `main` protected (PR required)
+- [x] GitHub repository with `backend/`, `infra/`, `docs/`; `SPEC.md` and `BACKLOG.md` in `docs/`
+- [x] README: what the project is, how to run it locally, branch and commit conventions
+- [x] GitHub Project (columns: Backlog, Ready, In progress, Done) and one issue per ticket of this file
+- [x] `.gitignore`, `.editorconfig`; secret scanning enabled; `main` protected (PR required)
 
 ### T0.2 FastAPI skeleton and local environment
 Size: M · Area: backend · Depends on: T0.1
@@ -42,9 +42,9 @@ Size: M · Area: backend · Depends on: T0.1
 
 ### T0.3 Quality tooling
 Size: S · Area: backend · Depends on: T0.2
-- [ ] `ruff` (lint + format), `mypy` (strict on `app/`), `djlint` for templates, `pre-commit` hooks
-- [ ] `pytest` with coverage; one example test passes; threshold set to 85 % (not yet failing the build while the codebase is tiny)
-- [ ] `make lint`, `make test`, `make fmt`
+- [x] `ruff` (lint + format), `mypy` (strict on `app/`), `djlint` for templates, `pre-commit` hooks
+- [x] `pytest` with coverage; one example test passes; threshold set to 85 % (not yet failing the build while the codebase is tiny)
+- [x] `make lint`, `make test`, `make fmt`
 
 ### T0.4 UI foundation: Jinja2, HTMX, Tailwind, i18n
 Size: M · Area: frontend · Depends on: T0.2

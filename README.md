@@ -36,6 +36,18 @@ uv sync                   # creates backend/.venv
 uv run pytest
 ```
 
+### Quality checks
+
+```bash
+make hooks        # once per clone: install the git pre-commit hook
+make lint         # ruff, ruff format --check, mypy (strict), djlint
+make fmt          # auto-fix and format
+make test         # pytest with coverage (fails below 85 %)
+make pre-commit   # every hook on every file
+```
+
+The pre-commit hook runs on each `git commit`: file hygiene (LF line endings, trailing whitespace), secret scanning (gitleaks, private keys), ruff, mypy and djlint. It also refuses commits made directly on `main`. Python tools run through `uv`, so `uv` must be on the PATH of whatever runs git (restart VS Code after installing uv).
+
 ### Configuration
 
 Settings come from environment variables (and the repo-root `.env` when running on the host). All are required; the app refuses to start without them.

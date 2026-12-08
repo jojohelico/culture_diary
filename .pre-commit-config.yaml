@@ -1,0 +1,61 @@
+# Install once: make hooks        Run on everything: make pre-commit
+# Python tools run through uv so they use the exact versions pinned in backend/uv.lock.
+default_install_hook_types: [pre-commit]
+fail_fast: false
+
+repos:
+  # --- Generic file hygiene ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  # --- Secret scanning ---
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  # --- Backend (versions from uv.lock) ---
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (fix)
+        entry: uv run --project backend ruff check --fix --force-exclude
+        language: unsupported
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --project backend ruff format --force-exclude
+        language: unsupported
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: mypy
+        name: mypy (strict, backend/app)
+        entry: uv run --directory backend mypy
+        language: unsupported
+        files: ^backend/(app/.*\.py|pyproject\.toml)$
+        pass_filenames: false
+
+      - id: djlint
+        name: djlint (templates)
+        entry: uv run --directory backend djlint app/templates --lint
+        language: unsupported
+        files: ^backend/app/templates/.*\.html$
+        pass_filenames: false
