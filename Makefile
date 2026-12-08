@@ -44,8 +44,8 @@ downgrade: ## Roll back one migration
 psql: ## Open a psql shell on the local database
 	$(COMPOSE) exec db psql
 
-test: ## Run the test suite with coverage (fails below 85 %)
-	$(BACKEND) uv run pytest
+test: ## Run the test suite with coverage (fails below 85 %); extra args: PYTEST_ARGS="-k health"
+	$(BACKEND) uv run pytest $(PYTEST_ARGS)
 
 # Recipes must work in both sh (Git Bash) and cmd (PowerShell): no shell-specific syntax.
 # djlint exits with an error when there are no templates yet (until T0.4), hence the Python guard.

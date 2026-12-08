@@ -58,8 +58,8 @@ Size: M · Area: frontend · Depends on: T0.2
 
 ### T0.5 Continuous integration
 Size: M · Area: infra · Depends on: T0.3
-- [ ] Single `ci.yml` with change detection (`backend/**`, `infra/**`) and an always-running `ci-gate` job
-- [ ] Backend jobs: lint, types, template lint, tests with a PostgreSQL service container, coverage upload, Docker build
+- [x] Single `ci.yml` with change detection (`backend/**`, `infra/**`) and an always-running `ci-gate` job
+- [x] Backend jobs: lint, types, template lint, tests with a PostgreSQL service container, coverage upload, Docker build
 - [ ] Only `ci-gate` is a required check on `main`
 - [ ] A PR touching only `docs/` passes without running backend jobs
 
