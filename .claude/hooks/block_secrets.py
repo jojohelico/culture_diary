@@ -35,7 +35,7 @@ GIT_FORBIDDEN = re.compile(
     r"|switch\s+(?:.*\s)?(?:-[cC]\b|--create\b|--force-create\b)"
     r"|worktree\s+add\b"
     r"|branch\s+(?!(?:-a|-r|-l|-v|-vv|--all|--remotes|--list|--show-current"
-    r"|--verbose|--contains|--merged|--no-merged)(?:\s|$))\S"
+    r"|--verbose|--contains|--merged|--no-merged)(?=[\s;&|)]|$))[^\s;&|)]"
     r")",
     re.IGNORECASE,
 )

@@ -5,6 +5,8 @@ Read `docs/SPEC.md` (architecture, decisions) and `docs/BACKLOG.md` (tickets) be
 ## Project
 - Monorepo: `backend/` (uv project, FastAPI + Jinja2 + HTMX), `infra/` (Terraform), `docs/`.
 - Run Python commands from `backend/` with `uv run ...` (e.g. `uv run pytest`, `uv run ruff check`, `uv run mypy`).
+- Before saying work is ready to commit, run `make lint`, `make test` and `make pre-commit` from the repo root; all must pass.
+- Makefile recipes must work in both `sh` (Git Bash) and `cmd` (make from PowerShell): no grep/awk, no single-quote quoting, no comments inside recipes.
 - UI strings are French and go through gettext; code, comments, docs and commits are English.
 
 ## Architecture rules
