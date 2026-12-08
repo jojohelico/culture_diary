@@ -2,7 +2,6 @@
 name = "culture-diary"
 version = "0.1.0"
 description = "Personal cultural journal: books, theatre and more, on a monthly calendar."
-readme = "../README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.115",
@@ -43,3 +42,4 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 python_version = "3.13"
 strict = true
 files = ["app"]
+plugins = ["pydantic.mypy"]
