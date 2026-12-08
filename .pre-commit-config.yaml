@@ -2,6 +2,8 @@
 # Python tools run through uv so they use the exact versions pinned in backend/uv.lock.
 default_install_hook_types: [pre-commit]
 fail_fast: false
+# Vendored third-party files must stay byte-identical to their verified downloads.
+exclude: ^backend/app/static/vendor/
 
 repos:
   # --- Generic file hygiene ---

@@ -49,12 +49,12 @@ Size: S · Area: backend · Depends on: T0.2
 
 ### T0.4 UI foundation: Jinja2, HTMX, Tailwind, i18n
 Size: M · Area: frontend · Depends on: T0.2
-- [ ] Base layout template with navigation (bottom bar on mobile, top bar on desktop), flash messages, empty/error components
-- [ ] HTMX vendored in `static/`; `render()` helper returns full page or fragment depending on `HX-Request`, with `Vary: HX-Request`
-- [ ] `app.js` allows swapping 422 responses
-- [ ] Tailwind built with the standalone CLI (`make css`, watch mode in compose); compiled CSS served from `/static`
-- [ ] Babel/gettext configured, `fr` catalogue, `make i18n-extract` and `make i18n-compile`; a test fails if a template contains a hard-coded string flagged by a simple lint rule or a missing translation key
-- [ ] Security headers middleware (CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`)
+- [x] Base layout template with navigation (bottom bar on mobile, top bar on desktop), flash messages, empty/error components
+- [x] HTMX vendored in `static/`; `render()` helper returns full page or fragment depending on `HX-Request`, with `Vary: HX-Request`
+- [x] `app.js` allows swapping 422 responses
+- [x] Tailwind built with the standalone CLI (`make css`, watch mode in compose); compiled CSS served from `/static`
+- [x] Babel/gettext configured, `fr` catalogue, `make i18n-extract` and `make i18n-compile`; a test fails if a template contains a hard-coded string flagged by a simple lint rule or a missing translation key
+- [x] Security headers middleware (CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`)
 
 ### T0.5 Continuous integration
 Size: M · Area: infra · Depends on: T0.3

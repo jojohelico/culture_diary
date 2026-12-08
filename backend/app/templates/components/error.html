@@ -1,0 +1,10 @@
+{# Usage: {% from "components/error.html" import error_message %}
+   {{ error_message(_("The entry could not be saved.")) }} #}
+{% macro error_message(message, title=None) %}
+  <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-900"
+       role="alert"
+       data-testid="error-message">
+    <p class="font-medium">{{ title or _("Something went wrong") }}</p>
+    <p class="mt-1 text-sm">{{ message }}</p>
+  </div>
+{% endmacro %}

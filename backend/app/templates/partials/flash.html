@@ -1,0 +1,11 @@
+{% set styles = {
+  "success": "border-green-200 bg-green-50 text-green-900",
+  "error": "border-red-200 bg-red-50 text-red-900",
+  "info": "border-stone-200 bg-white text-stone-800",
+} %}
+<div id="flash-messages" class="mb-4 space-y-2" role="status" data-testid="flash-messages">
+  {% for item in get_flashed_messages(request) %}
+    <p class="rounded-md border px-4 py-3 text-sm {{ styles[item.category] }}"
+       data-testid="flash-{{ item.category }}">{{ item.message }}</p>
+  {% endfor %}
+</div>

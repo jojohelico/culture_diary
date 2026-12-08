@@ -48,6 +48,24 @@ make pre-commit   # every hook on every file
 
 The pre-commit hook runs on each `git commit`: file hygiene (LF line endings, trailing whitespace), secret scanning (gitleaks, private keys), ruff, mypy and djlint. It also refuses commits made directly on `main`. Python tools run through `uv`, so `uv` must be on the PATH of whatever runs git (restart VS Code after installing uv).
 
+### Front end
+
+- Templates: `backend/app/templates/` (`pages/`, `partials/`, `components/`). Render with `render(request, "pages/x.html", ctx, fragment="partials/y.html")`: htmx requests get the fragment, others the full page.
+- CSS: Tailwind v4 standalone CLI, no Node. Source `backend/assets/app.css`, output `backend/app/static/css/app.css` (git-ignored). `make up` runs a watcher; `make css` builds once. The CLI is downloaded on first use and verified against pinned SHA-256 hashes (`backend/scripts/tailwind.py`).
+- JavaScript: htmx is vendored in `static/vendor/` (do not edit); our code goes in `static/js/app.js`. The CSP forbids inline scripts and styles.
+
+### Translations
+
+Every user-facing string goes through gettext: `{{ _("Add an entry") }}` in templates, `_("...")` from `app.i18n` in Python. Source strings are English; the UI is French.
+
+```bash
+make i18n-extract   # collect new strings into backend/app/locales/fr/LC_MESSAGES/messages.po
+# translate the new msgstr entries in that file
+make i18n-compile   # optional locally: the app reads the .po directly when APP_ENV=local
+```
+
+Tests fail if a template contains visible text outside `_()`, or if a string has no French translation.
+
 ### Configuration
 
 Settings come from environment variables (and the repo-root `.env` when running on the host). All are required; the app refuses to start without them.

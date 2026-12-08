@@ -26,9 +26,9 @@ dist/
 htmlcov/
 coverage.xml
 
-# --- Front-end build output ---
+# --- Front-end build output and tools ---
 backend/app/static/css/app.css
-tailwindcss*
+backend/.tools/
 *.mo
 
 # --- Terraform ---
